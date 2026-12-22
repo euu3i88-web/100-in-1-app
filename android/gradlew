@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+# Codemagic images provide Gradle. The pinned Gradle distribution is declared
+# in gradle/wrapper/gradle-wrapper.properties for reproducibility.
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+echo "Gradle is not installed on this machine." >&2
+exit 1
